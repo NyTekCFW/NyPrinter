@@ -13,7 +13,7 @@ string P(string name) => Path.Combine(dir, name);
 string Json(string tag, bool draft = false, bool pre = false) =>
     $"{{\"tag_name\":\"{tag}\",\"draft\":{(draft ? "true" : "false")},\"prerelease\":{(pre ? "true" : "false")},\"html_url\":\"https://github.com/NyTekCFW/NyPrinter/releases/tag/{tag}\"}}";
 var installed = new Version(0, 7, 0, 0);
-Check("same version: no update", !(UpdateChecker.Parse(Json("v0.7.0"))!.Version > installed));
+Check("same version: no update", !(UpdateChecker.Parse(Json("v0.7.1"))!.Version > installed));
 Check("higher version offered", UpdateChecker.Parse(Json("v0.10.0"))!.Version > installed);
 Check("lower version ignored", !(UpdateChecker.Parse(Json("v0.6.9"))!.Version > installed));
 Check("draft ignored", UpdateChecker.Parse(Json("v1.0.0", draft: true)) is null);

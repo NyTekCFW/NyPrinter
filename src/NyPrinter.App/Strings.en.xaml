@@ -63,7 +63,7 @@
   <s:String x:Key="SuppliesInfo">Ink and paper levels are not yet retrieved reliably for this model.</s:String>
   <s:String x:Key="MaintenanceInfo">Manufacturer cleaning, alignment and diagnostic commands are not implemented yet. No command will be sent.</s:String>
 	<s:String x:Key="Author">NyPrinter is a small tool designed to make printer and scanner management easier. It brings together essential features in a simple interface: printing, scanning, checking supplies, and accessing maintenance tools.</s:String>
-	<s:String x:Key="Version">Version: 0.7.0</s:String>
+	<s:String x:Key="Version">Version: 0.7.1</s:String>
 	<s:String x:Key="Creator">Created by: NyTekCFW</s:String>
 	<s:String x:Key="BuildDate">Date: December 31, 2026</s:String>
 	<s:String x:Key="Address">Printer IP address</s:String>

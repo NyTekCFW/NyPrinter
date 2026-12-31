@@ -1,4 +1,4 @@
-## 0.7.0
+## 0.7.1
 - Mise à jour intégrée depuis les releases GitHub (NyPrinter.Update.exe), avec SHA-256, signature facultative, sauvegarde et restauration.
 
 ## 0.6.0

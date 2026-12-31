@@ -63,7 +63,7 @@
   <s:String x:Key="SuppliesInfo">Les niveaux d’encre et le papier ne sont pas encore récupérés de façon fiable pour ce modèle.</s:String>
   <s:String x:Key="MaintenanceInfo">Les commandes de nettoyage, d’alignement et de diagnostic constructeur ne sont pas encore implémentées. Aucune commande ne sera envoyée.</s:String>
 	<s:String x:Key="Author">NyPrinter est un petit outil conçu pour simplifier la gestion des imprimantes et scanners. Il regroupe les fonctions essentielles dans une interface simple : impression, numérisation, consultation des consommables et accès aux outils de maintenance.</s:String>
-	<s:String x:Key="Version">Version : 0.7.0</s:String>
+	<s:String x:Key="Version">Version : 0.7.1</s:String>
 	<s:String x:Key="Creator">Créateur : NyTekCFW</s:String>
 	<s:String x:Key="BuildDate">Date : 31 décembre 2026</s:String>
 	<s:String x:Key="Address">Adresse IP de l’imprimante</s:String>

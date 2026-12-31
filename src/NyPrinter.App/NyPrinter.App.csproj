@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <AssemblyName>NyPrinter</AssemblyName>
-    <Version>0.7.0</Version>
+    <Version>0.7.1</Version>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <UseWindowsForms>False</UseWindowsForms>
     <ApplicationIcon>NyPrinter.ico</ApplicationIcon>
