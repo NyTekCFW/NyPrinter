@@ -9,7 +9,12 @@ namespace NyPrinter.Infrastructure;
 public static class UpdatePackage
 {
     // Clé publique ECDSA (PEM). Vide : contrôle SHA-256 seul. Renseignée : signature .sig obligatoire.
-    private const string k_PublicKey = "";
+    private const string k_PublicKey = """
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeTktALwGYQJ5u3ye4nzfamEoJftQ
+OXR7VG/Dq99islDu/HQO1F8TMdgplsX23dycN6bx8S4jCwersfadvGODTQ==
+-----END PUBLIC KEY-----
+""";
 
     private const long k_MaxBytes = 500L * 1024 * 1024;
     private static readonly string[] s_extensions = [".exe", ".dll", ".json", ".ico", ".pdb", ".md", ".txt", ".xml", ".config"];
