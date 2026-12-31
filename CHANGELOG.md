@@ -1,3 +1,11 @@
+## 0.7.0
+- Mise à jour intégrée depuis les releases GitHub (NyPrinter.Update.exe), avec SHA-256, signature facultative, sauvegarde et restauration.
+
+## 0.6.0
+- Test des encres (Maintenance) : quatre carrés de 1 cm envoyés directement à l’imprimante sélectionnée.
+- Aperçu avant impression : la fenêtre Windows reçoit désormais les pages (NAPS2.Windows.Printing 0.9.0, MIT).
+- Vérification au démarrage de la dernière release stable GitHub (seul accès Internet ; aucun téléchargement).
+
 ## 0.5.2
 - Journal des alertes et historique : les colonnes s’affichent au lieu du texte brut des objets.
 - Bouton du pilote : copie du lien officiel. Confirmation avant la page web de l’imprimante.

@@ -1,0 +1,14 @@
+<Window x:Class="NyPrinter.App.UpdateWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="NyPrinter" Width="420" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner" Background="{DynamicResource NyWindowBackgroundBrush}">
+  <StackPanel Margin="24">
+    <TextBlock Text="{DynamicResource UpdateTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource NyTextBrush}" />
+    <TextBlock x:Name="Versions" Margin="0,12" Foreground="{DynamicResource NySecondaryTextBrush}" TextWrapping="Wrap" />
+    <ProgressBar x:Name="DownloadBar" Height="4" Maximum="1" Margin="0,0,0,12" Visibility="Collapsed" Foreground="{DynamicResource NyAccentBrush}" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="Install" Content="{DynamicResource UpdateNow}" IsDefault="True" Margin="0,0,8,0" Click="Install_Click" />
+      <Button Content="{DynamicResource UpdateLater}" IsCancel="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

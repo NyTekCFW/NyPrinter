@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/NyPrinter.App/NyPrinter.App.csproj" />
+  <Project Path="src/NyPrinter.Core/NyPrinter.Core.csproj" />
+  <Project Path="src/NyPrinter.Infrastructure/NyPrinter.Infrastructure.csproj" />
+  <Project Path="src/NyPrinter.Update/NyPrinter.Update.csproj" />
+</Solution>

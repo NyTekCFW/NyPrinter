@@ -153,19 +153,12 @@ The application communicates with printers over the local network for supported 
 ### 0.1.0
 - Initial project version.
 
-## AI Assistance
-
-AI tools were used as development assistance during the creation of this project, including code review, debugging, refactoring suggestions, documentation, and general development support.
-
-All generated or suggested content was reviewed and integrated at the developer's discretion.
-
-The project is maintained and released by NyTekCFW.
-
-## Showcase
-<div align="center">
-<img src="https://raw.githubusercontent.com/NyTekCFW/NyPrinter/master/assets/Showcase.png" alt="showcase" width="100%">
-</div>
-
 ## License
 
 This project is distributed under the MIT License. See the `LICENSE` file for details.
+## Publier une release
+1. Changez `<Version>` dans `NyPrinter.App.csproj` (et dans `NyPrinter.Update.csproj`).
+2. Lancez `powershell -ExecutionPolicy Bypass -File .\publish.ps1` (ajoutez `-Key chemin\private.pem` pour signer).
+3. Sur GitHub, créez la release `NyPrinter X.Y.Z`, tag `vX.Y.Z` (ni brouillon ni préversion) et joignez `NyPrinter_X.Y.Z.zip`, `.zip.sha256` et, le cas échéant, `.zip.sig`.
+
+Signature (une seule fois) : `dist\app\NyPrinter.Update.exe --keygen C:\cles`, gardez `private.pem` hors du dépôt, puis collez `public.pem` dans `k_PublicKey` (`UpdatePackage.cs`) sous la forme d’une chaîne `"""…"""`.

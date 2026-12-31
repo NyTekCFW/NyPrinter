@@ -1,0 +1,21 @@
+# .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Build / publication
+dist/
+publish/
+artifacts/
+
+# Logs
+*.log
+
+# Secrets / clés privées
+private.pem
+*.pfx
+*.p12
+.env
