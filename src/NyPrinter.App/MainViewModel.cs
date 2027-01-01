@@ -1,4 +1,4 @@
-
+﻿
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
@@ -10,6 +10,7 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using System.Globalization;
 
 namespace NyPrinter.App;
@@ -20,6 +21,11 @@ public sealed partial class MainViewModel(
     WiaScannerService scannerService) : ObservableObject
 {
     private readonly HashSet<(string, int)> _cancelRequested = [];
+    private readonly DispatcherTimer _jobsRefreshTimer = new()
+    {
+        Interval = TimeSpan.FromSeconds(2)
+    };
+    private bool _isRefreshingJobs;
 
     private readonly string _settingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -217,6 +223,9 @@ public sealed partial class MainViewModel(
         SetLanguage(_settings.Language ?? GetSystemLanguage());
         _ = CheckForUpdateAsync();
 
+        _jobsRefreshTimer.Tick += async (_, _) => await RefreshJobsAsync();
+        _jobsRefreshTimer.Start();
+
         await RefreshAsync();
         _ = Device.DiscoverAsync();
         await RefreshScannersAsync();
@@ -302,6 +311,12 @@ public sealed partial class MainViewModel(
 
     public async Task RefreshJobsAsync()
     {
+        if (_isRefreshingJobs)
+        {
+            return;
+        }
+
+        _isRefreshingJobs = true;
         try
         {
             string? printer = SelectedPrinter?.Name;
@@ -333,6 +348,10 @@ public sealed partial class MainViewModel(
         catch (Exception ex)
         {
             Message = ex.Message;
+        }
+        finally
+        {
+            _isRefreshingJobs = false;
         }
     }
 

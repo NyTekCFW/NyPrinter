@@ -85,7 +85,7 @@ public static class DocumentPrinter
         {
             using var file = File.OpenRead(path);
             var decoder = BitmapDecoder.Create(file, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-            return [.. decoder.Frames];
+            return [.. decoder.Frames.Select(FlattenTransparency)];
         }
         var pdf = await PdfDocument.LoadFromFileAsync(await StorageFile.GetFileFromPathAsync(path));
         var pages = new List<BitmapSource>();
@@ -99,8 +99,32 @@ public static class DocumentPrinter
             bitmap.CacheOption = BitmapCacheOption.OnLoad;
             bitmap.StreamSource = stream.AsStream();
             bitmap.EndInit();
-            pages.Add(bitmap);
+            pages.Add(FlattenTransparency(bitmap));
         }
         return pages;
+    }
+
+    // Les formats PNG/TIFF peuvent contenir de l'alpha. Le dialogue NAPS2 et le
+    // spooler Windows ne composent pas tous les deux cet alpha de la même façon :
+    // on aplatit donc explicitement les pages sur du blanc avant l'aperçu et l'impression.
+    private static BitmapSource FlattenTransparency(BitmapSource source)
+    {
+        var dpiX = source.DpiX > 0 ? source.DpiX : 96;
+        var dpiY = source.DpiY > 0 ? source.DpiY : 96;
+        var width = source.PixelWidth;
+        var height = source.PixelHeight;
+
+        var visual = new DrawingVisual();
+        using (var context = visual.RenderOpen())
+        {
+            var bounds = new Rect(0, 0, width * 96.0 / dpiX, height * 96.0 / dpiY);
+            context.DrawRectangle(Brushes.White, null, bounds);
+            context.DrawImage(source, bounds);
+        }
+
+        var flattened = new RenderTargetBitmap(width, height, dpiX, dpiY, PixelFormats.Pbgra32);
+        flattened.Render(visual);
+        flattened.Freeze();
+        return flattened;
     }
 }

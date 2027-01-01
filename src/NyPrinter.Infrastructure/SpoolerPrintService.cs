@@ -1,4 +1,4 @@
-using System.Printing;
+﻿using System.Printing;
 using NyPrinter.Core;
 
 namespace NyPrinter.Infrastructure;
@@ -18,6 +18,7 @@ public sealed class SpoolerPrintService : IPrintService
     {
         using var server = new LocalPrintServer();
         using var queue = server.GetPrintQueue(printer);
+        queue.Refresh();
         return queue.GetPrintJobInfoCollection()
             .Select(j => new PrintJobInfo(j.JobIdentifier, j.Name, j.JobStatus.ToString()))
             .ToList();

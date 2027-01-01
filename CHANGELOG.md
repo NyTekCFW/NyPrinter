@@ -1,3 +1,6 @@
+﻿## 0.7.2
+- Correction de l'actualisation de la file d'impression : actualisation du cache du spooler et rafraîchissement périodique des travaux.
+
 ## 0.7.1
 - Mise à jour intégrée depuis les releases GitHub (NyPrinter.Update.exe), avec SHA-256, signature facultative, sauvegarde et restauration.
 
